@@ -5,6 +5,10 @@
 # FFT ESP32-C3 HR Simulator v1.0.0 (untested source)
 Synthetic BLE heart rate peripheral for software testing only. Not a medical device.
 
+## FFT 0.7.1 bench qualification
+
+**[Detailed FFT 0.7.1 bench testing procedure](FFT_0.7.1_Bench_Test_Procedure.md)** — Windows PlatformIO CLI commands, serial logging, BLE connection and notification checks, power-to-cadence and boundary tests, stop conditions, seated/standing marching, recovery, synthetic Body Composition Correction (BCC) cases and a printable acceptance record. Also includes expected numerical results and links to the verified APK and source. No human exercise required.
+
 ## Build and upload
 Install VS Code and PlatformIO. Open this directory, connect an ESP32-C3 DevKitM-1, run `pio run`, then `pio run -t upload`, then `pio device monitor`. The default uses native USB CDC; for boards with a USB-UART bridge remove the USB CDC build flag and select the appropriate board/port.
 
