@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/fft-hrm-logo.webp" alt="FFT HRM ESP32-C3 logo — heart, pulse waveform, microcontroller and radio signal" width="220">
+</p>
+
 # FFT ESP32-C3 HR Simulator v1.0.0 (untested source)
 Synthetic BLE heart rate peripheral for software testing only. Not a medical device.
 
