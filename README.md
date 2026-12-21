@@ -5,9 +5,11 @@
 # FFT ESP32-C3 HR Simulator v1.0.0 (untested source)
 Synthetic BLE heart rate peripheral for software testing only. Not a medical device.
 
-## FFT 0.7.1 bench qualification
+## FFT 0.7.2 bench qualification
 
-**[Detailed FFT 0.7.1 bench testing procedure](FFT_0.7.1_Bench_Test_Procedure.md)** — Windows PlatformIO CLI commands, serial logging, BLE connection and notification checks, power-to-cadence and boundary tests, stop conditions, seated/standing marching, recovery, synthetic Body Composition Correction (BCC) cases and a printable acceptance record. Also includes expected numerical results and links to the verified APK and source. No human exercise required.
+**[Detailed FFT 0.7.2 bench testing procedure](FFT_0.7.2_Bench_Test_Procedure.md)** — Windows PlatformIO CLI commands, serial logging, shared participant setup and persistence, BLE connection and notification checks, fixed 76 BPM control and dynamic 54 SPM response/recovery, power-to-cadence and boundary tests, stop conditions, seated/standing marching, recovery, synthetic Body Composition Correction (BCC) cases and a printable acceptance record. Also includes expected numerical results and links to the verified APK and source. No human exercise required. [Previous 0.7.1 procedure (archive)](FFT_0.7.1_Bench_Test_Procedure.md).
+
+Recommended first run: `resume`, `rest 76`, `cadence 0`, `manual 76`, `status`. After fixed-HR verification, use `exercise` and `cadence 54` for a 60-second synthetic response, then `cadence 0` for recovery. See the procedure for the exact sequence and predicted results.
 
 ## Build and upload
 Install VS Code and PlatformIO. Open this directory, connect an ESP32-C3 DevKitM-1, run `pio run`, then `pio run -t upload`, then `pio device monitor`. The default uses native USB CDC; for boards with a USB-UART bridge remove the USB CDC build flag and select the appropriate board/port.
@@ -40,4 +42,4 @@ Advertises Heart Rate Service 180D. Measurement 2A37 uses notifications, standar
 7. Record app version, board, build log and results.
 
 ## Status
-Source prepared but not compiled or hardware-tested in the authoring environment. FFT source compatibility not independently inspected. Standard GATT interoperability is the design target, not a verified claim.
+Source prepared but not compiled or hardware-tested in the authoring environment. The bench expectations are derived from inspection of the firmware and FFT app sources; live interoperability remains unverified. Standard GATT interoperability is the design target, not a verified claim.
